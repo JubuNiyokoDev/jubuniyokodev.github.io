@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jubu Niyoko: games, apps and tools</title>
+<meta name="description" content="Everything I make on one line: free games, Android apps, tools for developers and podcast clips.">
+<meta property="og:title" content="Jubu Niyoko: games, apps and tools">
+<meta property="og:description" content="Everything I make, on one line. Play free, no install.">
+<meta property="og:image" content="https://jubuniyokodev.github.io/img/og.jpg">
+<meta property="og:url" content="https://jubuniyokodev.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9dcf2">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--sky:#a9dcf2;--sheet:#fff;--ink:#17324d;--rope:#7a4a24;--peg:#ffc53d;--sock:#d93a4a;--grass:#3f9b5f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 1rem/1.45 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,.name{font-family:Grandstander,"Instrument Sans",system-ui,sans-serif;margin:0;line-height:1.08}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+header{padding:50px 0 14px;display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center}
+header img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid var(--sheet);display:block}
+h1{font-size:2.1rem;font-weight:800}
+header p{margin:6px 0 0;max-width:34ch}
+.lang{position:absolute;top:4px;right:8px;min-height:44px;background:none;border:0;font:600 .95rem "Instrument Sans",sans-serif;color:var(--ink);padding:10px;text-decoration:underline;cursor:pointer}
+h2{font-size:1.4rem;font-weight:800;margin:30px 0 0}
+.row{position:relative;display:flex;gap:14px;align-items:flex-start;padding-top:18px}
+.rope{position:absolute;top:0;left:50%;width:100vw;height:44px;transform:translateX(-50%);pointer-events:none;overflow:visible}
+.rope path{fill:none;stroke:var(--rope);stroke-width:4;vector-effect:non-scaling-stroke}
+.item{position:relative;flex:1 1 0;min-width:0;background:var(--sheet);text-decoration:none;transform-origin:50% -6px;margin-top:var(--sag,10px);padding:0 0 12px;border-radius:2px 2px 12px 12px;animation:sway 1.5s ease-out both}
+.item::before,.item.wide::after{content:"";position:absolute;top:-14px;left:50%;width:11px;height:27px;margin-left:-5px;background:var(--peg);border-radius:3px;z-index:1}
+.item.wide::before{left:14%}.item.wide::after{left:86%}
+.item img{display:block;width:100%;height:auto;border-radius:2px 2px 0 0}
+.name{display:block;font-size:1.1rem;font-weight:800;padding:12px 12px 0}
+.what{display:block;font-size:.95rem;padding:3px 12px 0}
+.go{display:block;font-weight:600;padding:12px;text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;padding:0 4px}
+.links .go{padding:12px 8px;min-height:44px}
+.play{display:block;margin:12px 12px 0;padding:12px;text-align:center;background:var(--sock);color:#fff;font-weight:600;border-radius:8px;text-decoration:none}
+.apps .item{text-align:center;padding-bottom:14px}
+.apps .item img{width:64px;height:64px;margin:24px auto 0;border-radius:14px}
+.apps .name{font-size:1rem;padding:10px 4px 0;overflow-wrap:anywhere}
+.apps .what{font-size:.875rem;padding:4px 7px 0}
+.wide{padding:16px 6px 10px}
+.wide .play{max-width:260px}
+.social{flex-wrap:nowrap;gap:8px}
+.social .item{color:#fff;font-weight:600;font-size:.82rem;text-align:center;padding:24px 0 18px;background:var(--c);border-radius:2px 2px 14px 14px}
+footer{margin-top:54px;background:var(--grass);color:#fff;padding:26px 0 30px;border-radius:50% 50% 0 0/34px 34px 0 0;text-align:center}
+footer a{display:inline-block;padding:10px;font-weight:600}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.item:hover{animation:swing .7s ease-in-out}}
+.item:active{animation:swing .7s ease-in-out}
+@keyframes sway{0%{transform:rotate(3.5deg)}35%{transform:rotate(-2deg)}70%{transform:rotate(.8deg)}100%{transform:none}}
+@keyframes swing{0%,100%{transform:none}30%{transform:rotate(1.8deg)}65%{transform:rotate(-1.2deg)}}
+@media (prefers-reduced-motion:reduce){.item,.item:hover,.item:active{animation:none}}
+@media (min-width:600px){header{grid-template-columns:112px 1fr;padding-top:36px}header img{width:112px;height:112px}h1{font-size:2.8rem}h2{font-size:1.6rem}.social .item{font-size:1rem}}
+@media (max-width:350px){.social{gap:4px}.social .item{font-size:.72rem}.row.games{gap:8px}.name{font-size:1rem}}
+</style>
+</head>
+<body>
+<button class="lang" type="button" lang="fr">Français</button>
+<div class="wrap">
+<header>
+  <img src="img/jubu.jpg" alt="Jubu Niyoko" width="84" height="84">
+  <div><h1>Jubu Niyoko</h1><p data-fr="Mes jeux, mes apps et mes outils. Tout sur une seule corde.">My games, apps and tools. All on one line.</p></div>
+</header>
+<main>
+<h2 data-fr="Joue tout de suite, sans installer">Play now, nothing to install</h2>
+<div class="row games">
+  <svg class="rope" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 42 100 14"/></svg>
+  <div class="item" style="--sag:8px">
+    <img src="img/togs.jpg" alt="" width="640" height="376">
+    <span class="name">Tumble Togs</span><span class="what" data-fr="Fusionne le linge. Évite le monstre.">Merge the laundry. Dodge the monster.</span>
+    <a class="play" href="https://www.gamepix.com/play/tumble-togs" data-fr="Jouer">Play</a>
+    <div class="links"><a class="go" href="https://t.me/TumbleTogsBot/play">Telegram</a><a class="go" href="https://jubuniyoko.itch.io/tumble-togs">itch.io</a></div>
+  </div>
+  <div class="item" style="--sag:11px">
+    <img src="img/orbit.jpg" alt="" width="640" height="376">
+    <span class="name">Orbit Jump</span><span class="what" data-fr="Un chat de l’espace, un doigt, un saut.">One space cat, one finger, one jump.</span>
+    <a class="play" href="https://www.gamepix.com/play/orbit-jump-space-cat" data-fr="Jouer">Play</a>
+    <div class="links"><a class="go" href="https://t.me/OrbitJumpPlayBot/play">Telegram</a><a class="go" href="https://jubuniyoko.itch.io/orbit-jump">itch.io</a></div>
+  </div>
+</div>
+
+<h2 data-fr="Apps Android sur Google Play">Android apps on Google Play</h2>
+<div class="row apps">
+  <svg class="rope" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q50 42 100 4"/></svg>
+  <a class="item" style="--sag:8px" href="https://play.google.com/store/apps/details?id=com.goalsage.predictions&amp;referrer=utm_source%3Dbio%26utm_medium%3Dlink"><img src="img/goalsage.jpg" alt="" width="64" height="64"><span class="name">GoalSage</span><span class="what" data-fr="Prédictions foot, vérifiées après le match">Football predictions, checked after the match</span></a>
+  <a class="item" style="--sag:14px" href="https://play.google.com/store/apps/details?id=com.ikigabo.ikigabo&amp;referrer=utm_source%3Dbio%26utm_medium%3Dlink"><img src="img/ikigabo.jpg" alt="" width="64" height="64"><span class="name">Ikigabo</span><span class="what" data-fr="Ton argent, hors ligne et privé">Your money, offline and private</span></a>
+  <a class="item" style="--sag:8px" href="https://play.google.com/store/apps/details?id=com.kithub.imbonakazoza&amp;referrer=utm_source%3Dbio%26utm_medium%3Dlink"><img src="img/imbonakazoza.jpg" alt="" width="64" height="64"><span class="name">Imbona&shy;kazoza</span><span class="what" data-fr="Trouve un agent de monnaie mobile">Find a mobile money agent nearby</span></a>
+</div>
+
+<h2 data-fr="Travaille avec moi">Work with me</h2>
+<div class="row">
+  <svg class="rope" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 42 100 14"/></svg>
+  <div class="item wide" style="--sag:9px">
+    <span class="name" data-fr="Clips pour ton podcast">Clips for your podcast</span>
+    <span class="what" data-fr="Je transforme un épisode en clips verticaux sous-titrés. 4 clips pour 50 $.">I turn one episode into vertical clips with captions. 4 clips for $50.</span>
+    <a class="play" href="mailto:niyondikojoffreasjubu@gmail.com?subject=Podcast%20clips" data-fr="Demander des clips">Ask for clips</a>
+    <span class="name" style="padding-top:22px" data-fr="Une app ou un site">An app or a website</span>
+    <span class="what" data-fr="Flutter, Python, Django. Vois mes projets, puis écris-moi.">Flutter, Python, Django. See my projects, then write to me.</span>
+    <div class="links"><a class="go" href="https://jubuniyokodev.onrender.com/">Portfolio</a><a class="go" href="https://rundinova.com/">RundiNova Tech</a></div>
+  </div>
+</div>
+
+<h2 data-fr="Outils pour vidéos et audio">Tools for video and audio</h2>
+<div class="row">
+  <svg class="rope" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q50 42 100 4"/></svg>
+  <a class="item" style="--sag:8px" href="https://apify.com/jubuniyoko/vertical-video-captions"><span class="name" style="padding-top:24px" data-fr="Sous-titres vidéo">Video captions</span><span class="what" data-fr="Rend une vidéo verticale et la sous-titre">Makes a video vertical and adds captions</span></a>
+  <a class="item" style="--sag:11px" href="https://apify.com/jubuniyoko/audio-video-to-text"><span class="name" style="padding-top:24px" data-fr="Audio en texte">Audio to text</span><span class="what" data-fr="Transcrit un audio ou une vidéo">Transcribes audio or video files</span></a>
+</div>
+
+<h2 data-fr="Suis-moi">Follow me</h2>
+<div class="row social">
+  <svg class="rope" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 42 100 14"/></svg>
+  <a class="item" style="--sag:4px;--c:#c4303f" href="https://www.youtube.com/@JubuNiyoko">YouTube</a>
+  <a class="item" style="--sag:10px;--c:#17324d" href="https://www.tiktok.com/@jubuniyoko">TikTok</a>
+  <a class="item" style="--sag:12px;--c:#8b3f9b" href="https://www.instagram.com/jubu_niyoko/"><span aria-hidden="true">Insta</span><span style="position:absolute;clip-path:inset(50%)">Instagram</span></a>
+  <a class="item" style="--sag:10px;--c:#2b5f8a" href="https://x.com/jubu_niyoko">X</a>
+  <a class="item" style="--sag:5px;--c:#5b4a3a" href="https://github.com/JubuNiyokoDev">GitHub</a>
+</div>
+</main>
+</div>
+<footer><div class="wrap"><button type="button" class="share" style="font:600 1rem 'Instrument Sans',sans-serif;background:#fff;color:#17324d;border:0;border-radius:8px;padding:13px 20px;cursor:pointer" data-fr="Partager cette page">Share this page</button></div></footer>
+<script>
+(function(){
+  var t=[].slice.call(document.querySelectorAll('[data-fr]')),b=document.querySelector('.lang'),fr=false;
+  t.forEach(function(e){e.dataset.en=e.textContent});
+  function set(v){fr=v;document.documentElement.lang=v?'fr':'en';t.forEach(function(e){e.textContent=v?e.dataset.fr:e.dataset.en});b.textContent=v?'English':'Français';b.lang=v?'en':'fr'}
+  set(/^fr/i.test(navigator.language||''));
+  b.onclick=function(){set(!fr)};
+  var s=document.querySelector('.share');
+  s.onclick=function(){
+    var u='https://jubuniyokodev.github.io/';
+    if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){s.textContent=fr?'Lien copié':'Link copied'})}
+  };
+})();
+</script>
+</body>
+</html>
