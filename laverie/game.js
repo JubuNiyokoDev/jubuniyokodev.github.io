@@ -150,6 +150,7 @@
     return C.openConfig('free', (Math.random() * 4294967296) | 0);
   }
   function begin(m, fresh) {
+    Marque.joue();
     Sound.calm();
     mode = m;
     const old = save.runs[m];
@@ -693,7 +694,7 @@
       if (ad) { button('ad', 0, y, bw, bh, P.TEAL, rescue, () => { A.icon(ctx, 'ad', -bw / 2 + 62, 0, 30, P.CREAM, 0.2); A.fitText(ctx, T.ad, 34, -14, 27, 320, P.CREAM, 'center', 1.4); A.fitText(ctx, G.out ? T.adDrops : mode === 'free' && basket ? T.adSaves : T.adGives, 34, 19, 18, 320, P.CREAM, 'center', 1.25); }); y += gap; }
       if (panel === 'won') { big('next', T.nextLoad, P.TEAL, () => between(nextLoad), 'next'); if (dbl) big('double', T.adDouble, P.CORAL, doubleIt, 'ad'); }
       else big('again', T.again, P.CORAL, () => between(() => begin(mode, true)), 'again');
-      if (dare) big('dare', 'INVITER UN AMI' + (sendPays() ? '  +' + SEND_PAY : ''), P.SKY, sendDare, 'share');
+      if (dare) big('dare', Marque.T.inviter + (sendPays() ? '  +' + SEND_PAY : ''), P.SKY, sendDare, 'share');
       big('gohome', T.home, P.PLUM, goHome, 'home');
     }
     ctx.restore();
@@ -816,16 +817,16 @@
     A.logo(ctx, MQ.nom, CX, y(250), Math.min(92, H * 0.085, (W - 60) / (MQ.nom.length * 1.32)), time);
     for (let i = 0; i < 6; i++) A.item(ctx, i + 1, CX + (i - 2.5) * 100, y(440) + Math.sin(time * 2 + i) * 7, 40, K());
     button('play', CX, y(660), 500, 136 * e, MC.vif, () => begin('load'), () => { fit(n ? T.resume : T.play, 0, -17 * e, 42 * e, 420, P.CREAM, 1.5); fit(T.load + ' ' + save.load, 0, 33 * e, 22 * e, 420, P.CREAM); });
-    if (p) button('bon', CX, y(826), 500, 104 * e, MC.accent, () => Marque.montre(n), () => fit('MON BON : ' + p[1], 0, 0, 30 * e, 440, MC.fonce, 1.4));
+    if (p) button('bon', CX, y(826), 500, 104 * e, MC.accent, () => Marque.montre(n), () => fit(Marque.T.mon + p[1], 0, 0, 30 * e, 440, MC.fonce, 1.4));
     MQ.paliers.forEach(([k, v], i) => {
       const w = 188, x = CX + (i - (MQ.paliers.length - 1) / 2) * (w + 18), ok = n >= k; box(x - w / 2, y(1000) - 74 * e, w, 148 * e, 26 * e, ok ? MC.accent : P.CREAM, 5);
-      A.fitText(ctx, v, x, y(1000) - 26 * e, 32 * e, w - 24, MC.fonce, 'center', 1.4); A.fitText(ctx, ok ? 'GAGNÉ' : k + (k > 1 ? ' LESSIVES' : ' LESSIVE'), x, y(1000) + 32 * e, 19 * e, w - 26, MC.fonce, 'center', 1.35);
+      A.fitText(ctx, v, x, y(1000) - 26 * e, 32 * e, w - 24, MC.fonce, 'center', 1.4); A.fitText(ctx, ok ? Marque.T.gagne : Marque.T.lessive(k), x, y(1000) + 32 * e, 19 * e, w - 26, MC.fonce, 'center', 1.35);
     });
   }
   function bandeau() {
     // jamais par-dessus les aides (lessive 5 et plus)
     const b = powersOn() ? 74 : 92; if (H - L.by - L.half - 190 < 60 || (powersOn() && H - b < L.pow.y + 58)) return;
-    const s = Marque.prochain(faites()), r = s && s[0] - faites(); box(CX - 270, H - b, 540, b - 26, 24, MC.vif, 5); fit(s ? MQ.nom + ' : ' + s[1] + ' DANS ' + r + (r > 1 ? ' LESSIVES' : ' LESSIVE') : MQ.sorte + ' ' + MQ.nom, CX, H - 13 - b / 2, 25, 490, P.CREAM, 1.4);
+    const s = Marque.prochain(faites()), r = s && s[0] - faites(); box(CX - 270, H - b, 540, b - 26, 24, MC.vif, 5); fit(s ? Marque.T.dans(s[1], Marque.T.lessive(r)) : Marque.T.nom, CX, H - 13 - b / 2, 25, 490, P.CREAM, 1.4);
   }
   function drawMenu() {
     return menuMarque();
